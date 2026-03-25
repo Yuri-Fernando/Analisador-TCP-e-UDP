@@ -6,7 +6,7 @@ Coleta de Conexões TCP e UDP via PowerShell:
 O projeto em Python foi inicialmente estruturado com base na coleta de dados obtidos por esses dois comandos em PowerShell — um para conexões TCP e outro para conexões UDP. Esses comandos têm como objetivo mapear, de forma detalhada, as conexões de rede ativas, identificando portas locais/remotas, processos responsáveis e, quando aplicável, serviços associados ao processo svchost.
 
 
-TCP - Completo:
+## TCP - Completo:
 
 Get-NetTCPConnection | ForEach-Object {
     $proc = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue
@@ -27,7 +27,7 @@ Get-NetTCPConnection | ForEach-Object {
 } | Sort-Object State, ProcessName | Format-Table -Property LocalAddress, LocalPort, RemoteAddress, RemotePort, ProcessId, ProcessName, Services, State -AutoSize
 
 
-UDP - Completo:
+## UDP - Completo:
 
 Get-NetUDPEndpoint | ForEach-Object {
     $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue
