@@ -1,10 +1,10 @@
-🛰️ Projeto: Sistema de Monitoramento de Conexões TCP/UDP com Enriquecimento WHOIS e VirusTotal
+Projeto: Sistema de Monitoramento de Conexões TCP/UDP com Enriquecimento WHOIS e VirusTotal
 
-✅ Descrição Geral
+## Descrição Geral
 Este projeto é uma ferramenta de monitoramento de conexões de rede locais (TCP/UDP), com análise de segurança baseada em enriquecimento de dados via WHOIS e a API do VirusTotal. Ele foi desenvolvido em Python com interface gráfica em Tkinter e integra funcionalidades de cibersegurança, análise de processos e geração de relatórios.
 
 
-🔍 Funcionalidades Principais
+## Funcionalidades Principais
 1. Monitoramento de Conexões
 - Varredura em tempo real das conexões TCP e UDP ativas no sistema.
 - Identificação dos processos e serviços associados (inclusive svchost.exe, com extração de serviços Windows vinculados via PowerShell).
@@ -24,7 +24,7 @@ Este projeto é uma ferramenta de monitoramento de conexões de rede locais (TCP
 - Visualização em tabelas com conexões e relatório de IPs.
 - Botão para destacar conexões com IPs maliciosos detectados.
 
-⚠️ Limitações e Considerações
+Limitações e Considerações
 1. Limite da API VirusTotal (Free Tier):
 - A chave gratuita permite apenas 500 requisições por dia e 4 requisições por minuto.
 - Excedido esse limite, o serviço retorna status 429 (Too Many Requests) e nenhum dado útil é retornado. Isso afeta diretamente a acurácia da análise.
@@ -37,7 +37,7 @@ Este projeto é uma ferramenta de monitoramento de conexões de rede locais (TCP
 3. IPv6 Parcialmente Suportado:
 - A análise WHOIS e VirusTotal é feita para IPv4 e IPv6, mas o suporte e resposta para endereços IPv6 pode variar dependendo do IP.
 
-## 🧱 Requisitos
+## Requisitos
 - Python 3.8+
 - Bibliotecas:
   - `psutil`
@@ -46,7 +46,7 @@ Este projeto é uma ferramenta de monitoramento de conexões de rede locais (TCP
   - `ipwhois`
   - `tkinter`
 
-## 📊 Exemplo de saída
+## Exemplo de saída
 - Relatório em CSV com colunas:
 ```csv
 LocalAddress,LocalPort,RemoteAddress,RemotePort,ProcessId,ProcessName,Services,State
