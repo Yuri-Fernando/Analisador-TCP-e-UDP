@@ -1,6 +1,8 @@
-# Analisador-TCP-e-UDP
+# 🔎 Analisador-TCP-e-UDP — monitoramento e análise de conexões de rede no Windows, da pilha TCP/UDP ao processo e serviço responsável
 
-### Monitoramento e análise de conexões de rede no Windows
+### Python · PowerShell · psutil · WMI (Win32_Service) · Tkinter · pandas · ipwhois · VirusTotal API
+
+![plataforma](https://img.shields.io/badge/plataforma-Windows-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
 
 ## Status
 
@@ -10,9 +12,11 @@ Ferramenta desenvolvida em Python para **coleta, organização e análise de con
 
 O projeto combina automação de comandos do sistema operacional com processamento estruturado das informações de rede, facilitando a inspeção de conexões e a identificação dos processos relacionados.
 
+O código versionado está no notebook [`Analisador TCP e UDP.ipynb`](Analisador%20TCP%20e%20UDP.ipynb), e a descrição estendida (enriquecimento WHOIS/VirusTotal, relatórios CSV e GUI Tkinter) está em [`# 🔎 Monitoramento de Conexões TCPU.txt`](%23%20%F0%9F%94%8E%20Monitoramento%20de%20Conex%C3%B5es%20TCPU.txt).
+
 ---
 
-## Sobre o projeto
+## Descrição / Contexto
 
 A aplicação foi estruturada inicialmente a partir de comandos PowerShell destinados à coleta de informações de endpoints TCP e UDP.
 
@@ -32,7 +36,7 @@ Esse fluxo permite analisar quais processos estão associados às conexões de r
 
 ---
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
 * Coleta de conexões TCP ativas;
 * Coleta de endpoints UDP;
@@ -47,9 +51,27 @@ Esse fluxo permite analisar quais processos estão associados às conexões de r
 * Organização e ordenação dos resultados;
 * Integração entre Python e PowerShell.
 
+### Funcionalidades estendidas (notebook e documento descritivo)
+
+O documento descritivo do repositório apresenta o projeto como *Sistema de Monitoramento de Conexões TCP/UDP com Enriquecimento WHOIS e VirusTotal*, desenvolvido em Python com interface gráfica em Tkinter, integrando cibersegurança, análise de processos e geração de relatórios:
+
+1. **Monitoramento de conexões** — varredura em tempo real das conexões TCP e UDP ativas (`psutil`); identificação dos processos e serviços associados (inclusive `svchost.exe`, com extração dos serviços Windows vinculados via PowerShell); coleta de IPs locais e remotos, portas, PID, nome do processo e estado da conexão.
+2. **Enriquecimento de dados** — **WHOIS** com a biblioteca `ipwhois` (nome da organização responsável pelo IP remoto, sem API externa) e **VirusTotal** (API pública) para classificar o IP remoto como *malicious*, *suspicious* ou *harmless*.
+3. **Relatórios** — geração automática de arquivos `.csv`: todas as conexões identificadas (`connections_<timestamp>.csv`) e relatório de reputação dos IPs (`report_<timestamp>.csv`).
+4. **Interface gráfica** — GUI em Tkinter, com visualização em tabelas das conexões e do relatório de IPs e botão para destacar conexões com IPs maliciosos detectados.
+
+Exemplo de saída (colunas dos CSVs):
+
+```csv
+LocalAddress,LocalPort,RemoteAddress,RemotePort,ProcessId,ProcessName,Services,State
+...
+IP,WHOIS,Malicious,Suspicious,Harmless
+...
+```
+
 ---
 
-# Arquitetura
+## 🏗️ Arquitetura
 
 ```text
               Windows Network Stack
@@ -69,7 +91,7 @@ Esse fluxo permite analisar quais processos estão associados às conexões de r
 
 ---
 
-# Coleta TCP
+## Coleta TCP
 
 O fluxo TCP utiliza `Get-NetTCPConnection` para obter as conexões existentes e relacioná-las aos processos responsáveis.
 
@@ -111,7 +133,7 @@ Format-Table -Property `
     -AutoSize
 ```
 
-### Informações coletadas
+#### Informações coletadas
 
 | Campo           | Descrição                             |
 | --------------- | ------------------------------------- |
@@ -126,7 +148,7 @@ Format-Table -Property `
 
 ---
 
-# Coleta UDP
+## Coleta UDP
 
 Para endpoints UDP, o projeto utiliza `Get-NetUDPEndpoint`.
 
@@ -162,7 +184,7 @@ Sort-Object LocalPort |
 Format-Table -AutoSize
 ```
 
-### Informações coletadas
+#### Informações coletadas
 
 | Campo           | Descrição                          |
 | --------------- | ---------------------------------- |
@@ -176,7 +198,7 @@ Format-Table -AutoSize
 
 ---
 
-# Relação entre Processos e Serviços
+## Relação entre Processos e Serviços
 
 Um dos pontos principais do projeto é tratar o caso de processos `svchost`.
 
@@ -200,41 +222,68 @@ Isso adiciona uma camada de contexto à análise das conexões de rede.
 
 ---
 
-# Como Executar
+## 🛠️ Tecnologias
 
-## Requisitos
+| Categoria | Tecnologia                         |
+| --------- | ---------------------------------- |
+| Linguagem | Python                             |
+| Sistema   | Windows                            |
+| Automação | PowerShell                         |
+| Rede      | TCP / UDP                          |
+| Processos | Windows Process API / PowerShell   |
+| Serviços  | Win32_Service / WMI                |
+| Segurança | Network Monitoring / Cybersecurity |
+| Enriquecimento | ipwhois · VirusTotal API · requests |
+| Interface / Dados | Tkinter · pandas · tabulate · psutil |
+
+---
+
+## ▶️ Como rodar localmente
+
+### Requisitos
 
 * Windows;
 * Python;
 * PowerShell;
-* Permissões adequadas para consulta dos processos e serviços do sistema.
+* Permissões adequadas para consulta dos processos e serviços do sistema;
+* Para o notebook completo (documento descritivo): Python 3.8+ e as bibliotecas `psutil`, `requests`, `pandas`, `ipwhois`, `tkinter` (o notebook também importa `tabulate`);
+* Chave própria da API do VirusTotal, configurada na variável `VT_API_KEY` do notebook.
 
 ---
 
-## Execução
+### Execução
 
 Clone o repositório:
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/Yuri-Fernando/Analisador-TCP-e-UDP.git
 cd Analisador-TCP-e-UDP
 ```
 
-Instale as dependências, caso o projeto possua um arquivo `requirements.txt`:
+Não há `requirements.txt` versionado; instale as dependências diretamente:
 
 ```bash
-pip install -r requirements.txt
+pip install psutil requests pandas ipwhois tabulate
 ```
 
-Execute o script Python conforme a estrutura disponível no repositório.
+Abra [`Analisador TCP e UDP.ipynb`](Analisador%20TCP%20e%20UDP.ipynb) no Jupyter e execute a célula desejada: *Get TCP and UDP*, *Verificação Whois e Virustotal (psutil)*, *Verificação Whois e Virustotal (total)* ou *Codigo Completo*. Os comandos PowerShell das seções de coleta também podem ser executados diretamente num terminal PowerShell. Comandos não reexecutados nesta revisão de documentação.
 
 > Alguns comandos PowerShell podem exigir execução com permissões elevadas dependendo das informações consultadas no sistema.
 
 ---
 
-# Estrutura do Projeto
+## 📁 Estrutura do repositório
 
-Uma estrutura recomendada para a organização do código é:
+Estrutura real versionada:
+
+```text
+Analisador-TCP-e-UDP/
+├── Analisador TCP e UDP.ipynb                 # coleta TCP/UDP, WHOIS, VirusTotal, CSV e GUI Tkinter
+├── # 🔎 Monitoramento de Conexões TCPU.txt    # descrição estendida, limitações e requisitos
+└── README.md
+```
+
+Estrutura recomendada (organização-alvo, ainda não aplicada) para a evolução do código:
 
 ```text
 Analisador-TCP-e-UDP/
@@ -255,11 +304,10 @@ Analisador-TCP-e-UDP/
 └── README.md
 ```
 
-> Ajuste a árvore acima conforme a estrutura efetivamente presente no repositório.
 
 ---
 
-# O que este projeto demonstra
+## O que este projeto demonstra
 
 * Monitoramento de conexões de rede;
 * TCP/IP e UDP;
@@ -276,7 +324,7 @@ Analisador-TCP-e-UDP/
 
 ---
 
-# Aplicações
+## 🚀 Aplicações
 
 A ferramenta pode servir como base para:
 
@@ -292,7 +340,7 @@ A ferramenta pode servir como base para:
 
 ---
 
-# Limitações
+## ⚠️ Limitações
 
 * A coleta depende dos recursos disponíveis no Windows;
 * Algumas informações podem não estar disponíveis para processos encerrados;
@@ -300,9 +348,25 @@ A ferramenta pode servir como base para:
 * O projeto não constitui, por si só, um IDS/IPS ou ferramenta completa de análise de tráfego;
 * A saída representa o estado observado durante a coleta e pode mudar continuamente conforme os processos e conexões do sistema.
 
+Limitações registradas no documento descritivo:
+
+1. **Limite da API VirusTotal (Free Tier)** — a chave gratuita permite apenas 500 requisições por dia e 4 requisições por minuto. Excedido esse limite, o serviço retorna status 429 (Too Many Requests) e nenhum dado útil é retornado, o que afeta diretamente a acurácia da análise. O código trata esse erro e ainda assim gera o relatório com os IPs, mas os campos `Malicious`, `Suspicious` e `Harmless` ficam zerados.
+2. **Restrições de WHOIS** — o WHOIS é feito localmente com `ipwhois`, sem API externa; endereços como `127.0.0.1` ou privados (RFC 1918) não retornam dados válidos e são tratados adequadamente.
+3. **IPv6 parcialmente suportado** — a análise WHOIS e VirusTotal é feita para IPv4 e IPv6, mas o suporte e a resposta para endereços IPv6 podem variar dependendo do IP.
+
 ---
 
-# Melhorias Futuras
+## 🗺️ Roadmap
+
+**F0 — Coleta TCP/UDP com processos e serviços** ✅ Concluída — `Get-NetTCPConnection`/`Get-NetUDPEndpoint`, `psutil` e mapeamento de `svchost` via `Win32_Service`.
+
+**F1 — Enriquecimento e relatórios** 🟡 Parcial — WHOIS, VirusTotal, CSV e GUI Tkinter existem no notebook; exportação JSON e enriquecimento automático contínuo não.
+
+**F2 — Melhorias futuras** ⏳ Planejada — itens abaixo.
+
+### 🔮 Melhorias Futuras
+
+Lista original de melhorias (os itens de GUI, exportação CSV e WHOIS/reputação já aparecem em forma inicial no notebook):
 
 * Interface gráfica para visualização das conexões;
 * Exportação para CSV/JSON;
@@ -318,7 +382,7 @@ A ferramenta pode servir como base para:
 
 ---
 
-# Status do Projeto
+## Status
 
 🟢 **Concluído**
 
@@ -328,24 +392,17 @@ O repositório também serve como base para futuras evoluções em **Network Mon
 
 ---
 
-# Tecnologias
-
-| Categoria | Tecnologia                         |
-| --------- | ---------------------------------- |
-| Linguagem | Python                             |
-| Sistema   | Windows                            |
-| Automação | PowerShell                         |
-| Rede      | TCP / UDP                          |
-| Processos | Windows Process API / PowerShell   |
-| Serviços  | Win32_Service / WMI                |
-| Segurança | Network Monitoring / Cybersecurity |
-
----
-
-# Autor
+## 🤖 Autor
 
 **Yuri Fernando Dubbern**
 
-AI/ML Engineer · Data Engineering · Automation · Cybersecurity
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
