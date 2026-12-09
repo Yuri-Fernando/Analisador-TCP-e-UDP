@@ -2,7 +2,7 @@
 
 ### Python · PowerShell · psutil · WMI (Win32_Service) · Tkinter · pandas · ipwhois · VirusTotal API
 
-![plataforma](https://img.shields.io/badge/plataforma-Windows-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![plataforma](https://img.shields.io/badge/plataforma-Windows-4a5563) ![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 ## Status
 
@@ -405,4 +405,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor.
+MIT — ver [LICENSE](LICENSE).
