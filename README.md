@@ -22,14 +22,13 @@ A aplicação foi estruturada inicialmente a partir de comandos PowerShell desti
 
 O objetivo é transformar informações de baixo nível da pilha de rede em uma visão mais organizada, relacionando:
 
-```text
-Conexão
-   ↓
-Endereço / Porta
-   ↓
-Processo
-   ↓
-Serviço associado
+```mermaid
+flowchart LR
+    n1["Conexão"]
+    n2["Endereço / Porta"]
+    n3["Processo"]
+    n4["Serviço associado"]
+    n1 --> n2 --> n3 --> n4
 ```
 
 Esse fluxo permite analisar quais processos estão associados às conexões de rede ativas e, em casos específicos, identificar os serviços executados por instâncias de `svchost`.
@@ -73,20 +72,16 @@ IP,WHOIS,Malicious,Suspicious,Harmless
 
 ## 🏗️ Arquitetura
 
-```text
-              Windows Network Stack
-                       ↓
-             PowerShell Commands
-                  ↙         ↘
-                 TCP       UDP
-                  ↓         ↓
-            Process Info / PID
-                  ↓
-           svchost Service Mapping
-                  ↓
-             Python Analysis
-                  ↓
-          Structured Network Data
+```mermaid
+flowchart TB
+    stack["Windows Network Stack"] --> ps["PowerShell Commands"]
+    ps --> tcp["TCP"]
+    ps --> udp["UDP"]
+    tcp --> pid["Process Info / PID"]
+    udp --> pid
+    pid --> svc["svchost Service Mapping"]
+    svc --> py["Python Analysis"]
+    py --> out["Structured Network Data"]
 ```
 
 ---
@@ -204,18 +199,15 @@ Um dos pontos principais do projeto é tratar o caso de processos `svchost`.
 
 Como múltiplos serviços do Windows podem compartilhar esse processo, o pipeline consulta `Win32_Service` e relaciona o `ProcessId` dos serviços ao PID identificado na conexão.
 
-```text
-Network Connection
-        ↓
-OwningProcess
-        ↓
-Process ID
-        ↓
-svchost.exe?
-        ↓
-Win32_Service
-        ↓
-Associated Services
+```mermaid
+flowchart TB
+    n1["Network Connection"]
+    n2["OwningProcess"]
+    n3["Process ID"]
+    n4["svchost.exe?"]
+    n5["Win32_Service"]
+    n6["Associated Services"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 Isso adiciona uma camada de contexto à análise das conexões de rede.
