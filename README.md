@@ -270,8 +270,8 @@ Estrutura real versionada:
 
 ```text
 Analisador-TCP-e-UDP/
-├── Analisador TCP e UDP.ipynb                 # coleta TCP/UDP, WHOIS, VirusTotal, CSV e GUI Tkinter
-├── # 🔎 Monitoramento de Conexões TCPU.txt    # descrição estendida, limitações e requisitos
+├── Analisador TCP e UDP.ipynb                 # TCP/UDP, WHOIS, VirusTotal, CSV, Tkinter
+├── # 🔎 Monitoramento de Conexões TCPU.txt    # descrição estendida
 └── README.md
 ```
 
