@@ -73,7 +73,7 @@ IP,WHOIS,Malicious,Suspicious,Harmless
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart TB
+flowchart LR
     stack["Windows Network Stack"] --> ps["PowerShell Commands"]
     ps --> tcp["TCP"]
     ps --> udp["UDP"]
@@ -200,14 +200,8 @@ Um dos pontos principais do projeto é tratar o caso de processos `svchost`.
 Como múltiplos serviços do Windows podem compartilhar esse processo, o pipeline consulta `Win32_Service` e relaciona o `ProcessId` dos serviços ao PID identificado na conexão.
 
 ```mermaid
-flowchart TB
-    n1["Network Connection"]
-    n2["OwningProcess"]
-    n3["Process ID"]
-    n4["svchost.exe?"]
-    n5["Win32_Service"]
-    n6["Associated Services"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6
+flowchart LR
+    n1["Network Connection"] --> n2["OwningProcess"] --> n3["Process ID"] --> n4["svchost.exe?"] --> n5["Win32_Service"] --> n6["Associated Services"]
 ```
 
 Isso adiciona uma camada de contexto à análise das conexões de rede.
@@ -266,36 +260,16 @@ Abra [`Analisador TCP e UDP.ipynb`](Analisador%20TCP%20e%20UDP.ipynb) no Jupyter
 
 ## 📁 Estrutura do repositório
 
-Estrutura real versionada:
-
 ```text
 Analisador-TCP-e-UDP/
-├── Analisador TCP e UDP.ipynb                 # TCP/UDP, WHOIS, VirusTotal, CSV, Tkinter
-├── # 🔎 Monitoramento de Conexões TCPU.txt    # descrição estendida
-└── README.md
+├── Analisador TCP e UDP.ipynb               # TCP/UDP, WHOIS, VirusTotal, CSV, Tkinter
+├── # 🔎 Monitoramento de Conexões TCPU.txt  # descrição estendida
+└── LICENSE · README.md
 ```
 
-Estrutura recomendada (organização-alvo, ainda não aplicada) para a evolução do código:
+Não versionado: chave da API do VirusTotal (lida de variável de ambiente), CSVs exportados com as conexões da máquina e qualquer saída que identifique o host analisado.
 
-```text
-Analisador-TCP-e-UDP/
-│
-├── src/
-│   ├── tcp/
-│   ├── udp/
-│   ├── processes/
-│   └── services/
-│
-├── scripts/
-│   ├── tcp.ps1
-│   └── udp.ps1
-│
-├── outputs/
-│
-├── requirements.txt
-└── README.md
-```
-
+A separação em `src/` (tcp, udp, processes, services) e `scripts/` PowerShell é a organização-alvo prevista no [Roadmap](#️-roadmap); ainda não foi aplicada.
 
 ---
 
