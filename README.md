@@ -73,15 +73,18 @@ IP,WHOIS,Malicious,Suspicious,Harmless
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart LR
-    stack["Windows Network Stack"] --> ps["PowerShell Commands"]
-    ps --> tcp["TCP"]
-    ps --> udp["UDP"]
-    tcp --> pid["Process Info / PID"]
-    udp --> pid
-    pid --> svc["svchost Service Mapping"]
-    svc --> py["Python Analysis"]
-    py --> out["Structured Network Data"]
+flowchart TB
+    subgraph R1["Coleta"]
+        direction LR
+        stack["Windows Network Stack"] --> ps["PowerShell Commands"]
+        ps --> tcp["TCP"] --> pid["Process Info / PID"]
+        ps --> udp["UDP"] --> pid
+    end
+    subgraph R2["Análise"]
+        direction LR
+        svc["svchost Service Mapping"] --> py["Python Analysis"] --> out["Structured Network Data"]
+    end
+    R1 --> R2
 ```
 
 ---
@@ -262,8 +265,8 @@ Abra [`Analisador TCP e UDP.ipynb`](Analisador%20TCP%20e%20UDP.ipynb) no Jupyter
 
 ```text
 Analisador-TCP-e-UDP/
-├── Analisador TCP e UDP.ipynb               # TCP/UDP, WHOIS, VirusTotal, CSV, Tkinter
-├── # 🔎 Monitoramento de Conexões TCPU.txt  # descrição estendida
+├── Analisador TCP e UDP.ipynb  # TCP/UDP, WHOIS, VirusTotal, CSV, Tkinter
+├──                             # 🔎 Monitoramento de Conexões TCPU.txt  # descrição estendida
 └── LICENSE · README.md
 ```
 
